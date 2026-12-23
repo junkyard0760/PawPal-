@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawPal | Pet Care Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-container">
+
+    
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🐾</span>
+            <span>PawPal</span>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-view="dashboard">
+                <span>⌂</span> Dashboard
+            </button>
+
+            <button class="nav-link" data-view="pets">
+                <span>🐕</span> My Pets
+            </button>
+
+            <button class="nav-link" data-view="care">
+                <span>♡</span> Daily Care
+            </button>
+
+            <button class="nav-link" data-view="health">
+                <span>✚</span> Health Records
+            </button>
+
+            <button class="nav-link" data-view="vaccinations">
+                <span>💉</span> Vaccinations
+            </button>
+
+            <button class="nav-link" data-view="journal">
+                <span>📖</span> Health Journal
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div>🐾</div>
+                <h3>Every paw matters!</h3>
+                <p>Keep your furry friends happy and healthy.</p>
+            </div>
+            <p class="sidebar-footer">Made with ♡ for pet lovers</p>
+        </div>
+    </aside>
+
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">PawPal / <span id="current-page">Dashboard</span></p>
+                <h2 id="page-heading">Dashboard</h2>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">👤</div>
+                <div>
+                    <strong>Pet Parent</strong>
+                    <p>Welcome back!</p>
+                </div>
+            </div>
+        </header>
+
+
+        <section class="view active" id="dashboard">
+
+            <div class="welcome-banner">
+                <div>
+                    <p class="welcome-small">YOUR PET CARE COMPANION</p>
+                    <h1>Every day is better with paws! 🐾</h1>
+                    <p>Stay on top of your pets' care, health and happiness.</p>
+                </div>
+                <div class="banner-emoji">🐶</div>
+            </div>
+
+            
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">🐾</div>
+                    <p>Total Pets</p>
+                    <h2 id="total-pets">2</h2>
+                    <span>Registered pets</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Tasks Completed</p>
+                    <h2 id="completed-tasks">0</h2>
+                    <span>Today's care tasks</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">📅</div>
+                    <p>Upcoming Vaccines</p>
+                    <h2 id="upcoming-vaccines">0</h2>
+                    <span>Need your attention</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon pink">♡</div>
+                    <p>Care Activities</p>
+                    <h2 id="total-activities">0</h2>
+                    <span>Scheduled for today</span>
+                </div>
+
+            </div>
+
+
+            
+            <div class="dashboard-grid">
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Today's Care Routine</h3>
+                            <p>Keep track of your pets' daily activities.</p>
+                        </div>
+                        <span class="date-label" id="today-date"></span>
+                    </div>
+
+                    <div id="dashboard-tasks" class="task-list">
+                        <div class="empty-state">
+                            <span>🐾</span>
+                            <p>No care tasks added yet.</p>
+                        </div>
+                    </div>
+
+                    <button class="text-button" data-go="care">
+                        View all activities →
+                    </button>
+                </div>
+
+
+                <div class="content-card pets-overview">
+                    <div class="card-heading">
+                        <div>
+                            <h3>My Furry Friends</h3>
+                            <p>Your registered companions.</p>
+                        </div>
+                        <button class="add-button" data-go="pets">+</button>
+                    </div>
+
+                    <div id="dashboard-pets">
+                        <div class="pet-preview">
+                            <div class="pet-avatar">🐶</div>
+                            <div>
+                                <h4>Milo</h4>
+                                <p>Golden Retriever</p>
+                            </div>
+                            <span class="pet-status">Active</span>
+                        </div>
+
+                        <div class="pet-preview">
+                            <div class="pet-avatar">🐱</div>
+                            <div>
+                                <h4>Luna</h4>
+                                <p>Persian Cat</p>
+                            </div>
+                            <span class="pet-status">Active</span>
+                        </div>
+                    </div>
+
+                    <button class="text-button" data-go="pets">
+                        Manage my pets →
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+        
+<section class="view placeholder-view" id="pets">
+
+    <div class="section-header">
+        <div>
+            <h2>My Furry Friends 🐾</h2>
+            <p>Every little friend deserves a little extra love.</p>
+        </div>
+
+        <button class="primary-button" id="add-pet-btn">
+            + Add New Pet
+        </button>
+    </div>
+
+    <div class="content-card pet-form-card" id="pet-form-card">
+
+        <div class="card-heading">
+            <div>
+                <h3 id="form-title">Add a New Pet</h3>
+                <p>Tell us a little about your furry friend.</p>
+            </div>
+            <button class="close-button" id="close-pet-form">✕</button>
+        </div>
+
+        <form id="pet-form">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="pet-name">Pet Name *</label>
+                    <input type="text" id="pet-name"
+                        placeholder="e.g. Milo" required maxlength="40">
+                </div>
+
+                <div class="form-group">
+                    <label for="pet-type">Pet Type *</label>
+                    <select id="pet-type" required>
+                        <option value="">Select type</option>
+                        <option value="Dog">Dog</option>
+                        <option value="Cat">Cat</option>
+                        <option value="Bird">Bird</option>
+                        <option value="Rabbit">Rabbit</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="pet-breed">Breed</label>
+                    <input type="text" id="pet-breed"
+                        placeholder="e.g. Golden Retriever" maxlength="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="pet-age">Age (years) *</label>
+                    <input type="number" id="pet-age"
+                        placeholder="e.g. 2" min="0" max="100" step="0.1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pet-gender">Gender</label>
+                    <select id="pet-gender">
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="pet-weight">Weight (kg)</label>
+                    <input type="number" id="pet-weight"
+                        placeholder="e.g. 12.5" min="0" max="500" step="0.1">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="pet-photo">Pet Photograph</label>
+                    <input type="file" id="pet-photo"
+                        accept="image/png, image/jpeg, image/webp">
+                    <small>Upload a JPG, PNG or WEBP image (maximum 2 MB).</small>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-button"
+                    id="cancel-pet-form">Cancel</button>
+
+                <button type="submit" class="primary-button"
+                    id="save-pet-btn">Save Pet</button>
+            </div>
+
+        </form>
+    </div>
+
+
+    <div class="pets-section-heading">
+        <h3>Your Pets</h3>
+        <span id="pet-count">0 pets registered</span>
+    </div>
+
+    <div class="pet-grid" id="pet-grid">
+
+        <div class="content-card pet-empty">
+            <span>🐾</span>
+            <h3>No pets added yet!</h3>
+            <p>Add your first furry friend to get started.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+        
+<section class="view placeholder-view" id="care">
+
+    <div class="section-header">
+        <div>
+            <h2>Daily Care ♡</h2>
+            <p>Little routines make a big difference.</p>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="card-heading">
+            <div>
+                <h3>Add a Care Activity</h3>
+                <p>Schedule your pet's daily routine.</p>
+            </div>
+        </div>
+
+        <form id="care-form" class="form-grid">
+
+            <div class="form-group">
+                <label for="care-pet">Select Pet *</label>
+                <select id="care-pet" required></select>
+            </div>
+
+            <div class="form-group">
+                <label for="care-type">Activity *</label>
+                <select id="care-type" required>
+                    <option value="">Select activity</option>
+                    <option>Feeding</option>
+                    <option>Walking</option>
+                    <option>Grooming</option>
+                    <option>Bathing</option>
+                    <option>Medication</option>
+                    <option>Playtime</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="care-date">Date *</label>
+                <input type="date" id="care-date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="care-time">Time *</label>
+                <input type="time" id="care-time" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="care-notes">Additional Notes</label>
+                <input type="text" id="care-notes"
+                    placeholder="e.g. Give 100g of food">
+            </div>
+
+            <div class="form-actions full-width">
+                <button class="primary-button" type="submit">
+                    + Add Activity
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="care-summary">
+        <div class="stat-card">
+            <p>Total Activities</p>
+            <h2 id="care-total">0</h2>
+        </div>
+        <div class="stat-card">
+            <p>Completed</p>
+            <h2 id="care-completed">0</h2>
+        </div>
+        <div class="stat-card">
+            <p>Pending</p>
+            <h2 id="care-pending">0</h2>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="card-heading">
+            <div>
+                <h3>Scheduled Activities</h3>
+                <p>Manage your pets' routines.</p>
+            </div>
+        </div>
+
+        <div id="care-list" class="record-list"></div>
+    </div>
+
+</section>
+
+
+        
+<section class="view placeholder-view" id="health">
+
+    <div class="section-header">
+        <div>
+            <h2>Health Records ✚</h2>
+            <p>Your pet's health information, all in one place.</p>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="card-heading">
+            <div>
+                <h3>Add Medical Record</h3>
+                <p>Keep track of consultations and treatments.</p>
+            </div>
+        </div>
+
+        <form id="health-form" class="form-grid">
+
+            <div class="form-group">
+                <label for="health-pet">Select Pet *</label>
+                <select id="health-pet" required></select>
+            </div>
+
+            <div class="form-group">
+                <label for="health-date">Visit Date *</label>
+                <input type="date" id="health-date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="health-vet">Veterinarian Name</label>
+                <input type="text" id="health-vet"
+                    placeholder="Dr. Name">
+            </div>
+
+            <div class="form-group">
+                <label for="health-condition">Condition *</label>
+                <input type="text" id="health-condition"
+                    placeholder="e.g. Skin allergy" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="health-symptoms">Symptoms</label>
+                <textarea id="health-symptoms"
+                    placeholder="Describe observed symptoms..."></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="health-treatment">Diagnosis / Treatment</label>
+                <textarea id="health-treatment"
+                    placeholder="Enter diagnosis or prescribed treatment..."></textarea>
+            </div>
+
+            <div class="form-actions full-width">
+                <button type="submit" class="primary-button">
+                    + Save Health Record
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="content-card records-container">
+        <div class="card-heading">
+            <div>
+                <h3>Medical History</h3>
+                <p>Previously recorded health information.</p>
+            </div>
+        </div>
+
+        <div id="health-list" class="record-list"></div>
+    </div>
+
+</section>
+
+
+        
+<section class="view placeholder-view" id="vaccinations">
+
+    <div class="section-header">
+        <div>
+            <h2>Vaccination Tracker 💉</h2>
+            <p>Never miss an important vaccination date.</p>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="card-heading">
+            <div>
+                <h3>Add Vaccination Record</h3>
+                <p>Maintain your pet's vaccination schedule.</p>
+            </div>
+        </div>
+
+        <form id="vaccine-form" class="form-grid">
+
+            <div class="form-group">
+                <label for="vaccine-pet">Select Pet *</label>
+                <select id="vaccine-pet" required></select>
+            </div>
+
+            <div class="form-group">
+                <label for="vaccine-name">Vaccine Name *</label>
+                <input type="text" id="vaccine-name"
+                    placeholder="e.g. Rabies" required>
+            </div>
+
+            <div class="form-group">
+                <label for="vaccine-date">Vaccination Date *</label>
+                <input type="date" id="vaccine-date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="vaccine-due">Next Due Date *</label>
+                <input type="date" id="vaccine-due" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="vaccine-notes">Additional Notes</label>
+                <input type="text" id="vaccine-notes"
+                    placeholder="Optional notes">
+            </div>
+
+            <div class="form-actions full-width">
+                <button type="submit" class="primary-button">
+                    + Save Vaccination
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="care-summary">
+        <div class="stat-card">
+            <p>Total Records</p>
+            <h2 id="vaccine-total">0</h2>
+        </div>
+        <div class="stat-card">
+            <p>Upcoming</p>
+            <h2 id="vaccine-upcoming">0</h2>
+        </div>
+        <div class="stat-card">
+            <p>Overdue</p>
+            <h2 id="vaccine-overdue">0</h2>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="card-heading">
+            <div>
+                <h3>Vaccination History</h3>
+                <p>All your recorded vaccinations.</p>
+            </div>
+        </div>
+
+        <div id="vaccine-list" class="record-list"></div>
+    </div>
+
+</section>
+
+
+        
+<section class="view placeholder-view" id="journal">
+
+    <div class="section-header">
+        <div>
+            <h2>Health Journal 📖</h2>
+            <p>A little diary for all your furry friends.</p>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="card-heading">
+            <div>
+                <h3>Write a Journal Entry</h3>
+                <p>Record observations and daily updates.</p>
+            </div>
+        </div>
+
+        <form id="journal-form" class="form-grid">
+
+            <div class="form-group">
+                <label for="journal-pet">Select Pet *</label>
+                <select id="journal-pet" required></select>
+            </div>
+
+            <div class="form-group">
+                <label for="journal-date">Date *</label>
+                <input type="date" id="journal-date" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="journal-title">Entry Title *</label>
+                <input type="text" id="journal-title"
+                    placeholder="e.g. Milo's daily update" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="journal-category">Category</label>
+                <select id="journal-category">
+                    <option>General Observation</option>
+                    <option>Food & Nutrition</option>
+                    <option>Behaviour</option>
+                    <option>Symptoms</option>
+                    <option>Weight & Growth</option>
+                    <option>Activity</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="journal-content">Your Entry *</label>
+                <textarea id="journal-content"
+                    placeholder="Write about your pet's day..."
+                    required></textarea>
+            </div>
+
+            <div class="form-actions full-width">
+                <button type="submit" class="primary-button">
+                    + Save Journal Entry
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="content-card">
+        <div class="card-heading">
+            <div>
+                <h3>Previous Entries</h3>
+                <p>Your pet's little memories and observations.</p>
+            </div>
+        </div>
+
+        <div id="journal-list" class="record-list"></div>
+    </div>
+
+</section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
